@@ -487,7 +487,10 @@ table.t .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(-
 .bib pre {
   margin: 0; padding: 18px 22px 20px;
   font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--text); overflow-x: auto;
+  /* long fields wrap instead of running past the box; wrapped parts hang under the value */
+  white-space: pre-wrap; overflow-wrap: anywhere; text-indent: 14ch each-line hanging;
 }
+@media (max-width: 600px) { .bib pre { padding: 14px 16px 16px; font-size: 12.5px; text-indent: 4ch each-line hanging; } }
 .copy {
   height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
   border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--muted); font: inherit; font-size: 13px; cursor: pointer;
@@ -652,12 +655,28 @@ table.ppl .na { color: var(--faint); }
 
 <section class="sec col" id="citation" aria-labelledby="citation-h">
   <h2 id="citation-h">Citation</h2>
-  <div class="bib"><div class="bib-top"><span class="label">BibTeX</span><button class="copy" type="button" data-target="bib"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre id="bib">@inproceedings{liu2026muon2,
-  title     = {Muon$^2$: Boosting Muon via Adaptive Second-Moment Preconditioning},
-  author    = {Liu, Ziyue and Zhang, Ruijie and Wang, Zhengyang and Zhao, Yequan and
-               Su, Yupeng and Yang, Zi and Zhang, Zheng},
-  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
-  year      = {2026}
+  <div class="bib"><div class="bib-top"><span class="label">BibTeX</span><button class="copy" type="button" data-target="bib"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div><pre id="bib">@inproceedings{liu-etal-2026-muon2,
+    title = &quot;{M}uon$^2$: Boosting Muon via Adaptive Second-Moment Preconditioning&quot;,
+    author = &quot;Liu, Ziyue  and
+      Zhang, Ruijie  and
+      Wang, Zhengyang  and
+      Zhao, Yequan  and
+      Su, Yupeng  and
+      Yang, Zi  and
+      Zhang, Zheng&quot;,
+    editor = &quot;Lee, Hung-Yi  and
+      Dev, Sunipa  and
+      Li, Junyi Jessy  and
+      Elliott, Desmond&quot;,
+    booktitle = &quot;Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing&quot;,
+    month = oct,
+    year = &quot;2026&quot;,
+    address = &quot;Budapest, Hungary&quot;,
+    publisher = &quot;Association for Computational Linguistics&quot;,
+    url = &quot;https://aclanthology.org/2026.emnlp-main.1234/&quot;,
+    doi = &quot;10.18653/2026.emnlp-main.1234&quot;,
+    pages = &quot;28141--28161&quot;,
+    ISBN = &quot;979-8-89176-459-0&quot;
 }</pre></div>
 </section>
 
