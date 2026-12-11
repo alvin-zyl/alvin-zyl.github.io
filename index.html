@@ -473,9 +473,13 @@ h2 {
   padding: 20px 22px;
 }
 .layer + .layer { border-top: 1px solid var(--line); }
-.layer[data-level="1"] { background: var(--bg); }
-.layer[data-level="2"] { background: var(--surface); }
-.layer[data-level="3"] { background: var(--surface-2); }
+/* System is shown first: the stack reorders visually, shading and borders follow the shown order */
+.stack:not(.thermal) { display: flex; flex-direction: column; }
+.stack:not(.thermal) > .layer[data-level="3"] { order: -1; border-top: 0; }
+.stack:not(.thermal) > .layer[data-level="1"] { border-top: 1px solid var(--line); }
+.layer[data-level="3"] { background: var(--bg); }
+.layer[data-level="1"] { background: var(--surface); }
+.layer[data-level="2"] { background: var(--surface-2); }
 .layer-label {
   display: flex; align-items: center; gap: 11px;
   align-self: start;
@@ -489,9 +493,9 @@ h2 {
 }
 .glyph { width: 22px; height: 19px; flex: none; }
 .glyph rect { fill: transparent; stroke: var(--faint); stroke-width: 1.3; }
-.layer[data-level="1"] .glyph rect:nth-child(1),
-.layer[data-level="2"] .glyph rect:nth-child(2),
-.layer[data-level="3"] .glyph rect:nth-child(3) { fill: var(--accent); stroke: var(--accent); }
+.layer[data-level="3"] .glyph rect:nth-child(1),
+.layer[data-level="1"] .glyph rect:nth-child(2),
+.layer[data-level="2"] .glyph rect:nth-child(3) { fill: var(--accent); stroke: var(--accent); }
 .layer-body p { margin-bottom: 12px; max-width: 60ch; }
 .group-label {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -1106,7 +1110,7 @@ h2 {
       <p class="lede">I work on making LLM training <em>cheaper, faster, and fault-tolerant.</em></p>
       <div class="prose">
         <p>I am a Ph.D. student in Computer Science at the University of California, Santa Barbara, advised by <a href="https://web.ece.ucsb.edu/~zhengzhang/" target="_blank" rel="noopener">Prof. Zheng Zhang</a>. Before my Ph.D., I received an M.A. in Statistics from UCSB and a B.S. in Statistics from Nankai University.</p>
-        <p>My research covers the <strong>training stack end to end</strong>, particularly for pre-training: low-rank model architectures that reduce compute, Muon-style optimizers that train faster, and scalable, fault-tolerant training systems designed for clusters of 100k+ GPUs.</p>
+        <p>My research covers the <strong>training stack end to end</strong>, particularly for pre-training: low-rank model architectures that reduce compute, Muon-style optimizers that train faster, and scalable, <strong>fault-tolerant training systems designed for clusters of 100k+ GPUs</strong>.</p>
         <p>I also work on <strong>AI for EDA and data center thermal management</strong>, building ML surrogate models that speed up thermal and CFD simulation, from 3D-IC chips to data center digital twins.</p>
         <p>Most recently, I was a Software Engineer Intern at <strong>Google Cloud AI</strong>. Before that, I was a visiting student at <strong>Argonne National Laboratory</strong> and a research intern at <strong>Cadence Design Systems</strong>.</p>
       </div>
